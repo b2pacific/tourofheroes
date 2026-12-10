@@ -1,12 +1,11 @@
-import { enableProdMode } from '@angular/core';
-import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
+import { provideZoneChangeDetection } from '@angular/core';
+import { platformBrowser } from '@angular/platform-browser';
 
 import { AppModule } from './app/app.module';
-import { environment } from './environments/environment';
 
-if (environment.production) {
-  enableProdMode();
-}
-
-platformBrowserDynamic().bootstrapModule(AppModule)
+// The components update plain properties from subscriptions, so they rely on
+// zone.js to trigger change detection (Angular is zoneless by default since v21; components also opt into Eager change detection).
+platformBrowser().bootstrapModule(AppModule, {
+  applicationProviders: [provideZoneChangeDetection()],
+})
   .catch(err => console.error(err));
